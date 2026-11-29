@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CartShare</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section id="entryScreen" class="entry-card">
+      <div class="brand"><span class="brand-icon">CS</span><div><h1>CartShare</h1><p>Shop together. Share fairly.</p></div></div>
+      <form id="joinForm" class="entry-form">
+        <label>Your name<input id="userName" type="text" placeholder="Enter your name" maxlength="30" required></label>
+        <label>Room code<input id="roomCode" type="text" placeholder="Enter 6-character code" maxlength="6" required></label>
+        <button class="primary" type="submit">Join Room</button>
+        <button id="createRoom" class="secondary" type="button">Create New Room</button>
+      </form>
+    </section>
+
+    <section id="appScreen" class="app hidden">
+      <header class="topbar">
+        <div class="brand compact"><span class="brand-icon">CS</span><h1>CartShare</h1></div>
+        <div class="room-actions"><span>Room <strong id="roomLabel"></strong></span><button id="copyRoom" type="button">Copy</button><button id="leaveRoom" type="button">Leave</button></div>
+      </header>
+
+      <div class="layout">
+        <section class="cart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Shared basket</p><h2>Cart Items <span id="itemCount">0</span></h2></div><strong id="totalTop">$0.00</strong></div>
+          <form id="itemForm" class="item-form">
+            <input id="itemName" type="text" placeholder="Item name" maxlength="50" required>
+            <input id="itemPrice" type="number" placeholder="Price" min="0.01" step="0.01" required>
+            <input id="itemQty" type="number" value="1" min="1" max="99" required>
+            <button class="primary" type="submit">Add</button>
+          </form>
+          <div id="cartList" class="cart-list"></div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="summary-card">
+            <p class="eyebrow">Order summary</p>
+            <div class="progress-label"><span>Free shipping</span><strong id="progressText">$0 / $75</strong></div>
+            <div class="progress"><span id="progressBar"></span></div>
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+            <div class="summary-row"><span>Shipping</span><strong id="shipping">$4.99</strong></div>
+            <div class="summary-total"><span>Total</span><strong id="grandTotal">$0.00</strong></div>
+            <button id="printReceipt" class="primary" type="button">Print Receipt</button>
+          </section>
+          <section class="activity-card">
+            <p class="eyebrow">Live activity</p>
+            <div id="activityList" class="activity-list"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
